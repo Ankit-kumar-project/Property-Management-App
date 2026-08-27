@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EstateHub - Property Management Simplified</title>
+  <!-- Google Fonts & Font Awesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="login-body">
+  <div class="login-wrapper">
+    <!-- Left Hero Section -->
+    <div class="left-hero">
+      <div class="brand-header">
+        <div class="brand-logo">
+          <i class="fa-solid fa-house"></i>
+        </div>
+        <div>
+          <h1 class="brand-title">Estate<span>Hub</span></h1>
+          <p class="brand-subtitle">Property Management Simplified</p>
+        </div>
+      </div>
+      
+      <div class="hero-content">
+        <h2>Manage Your Properties<br>With Ease</h2>
+        <div class="accent-bar"></div>
+        <p>List, manage and grow your real estate<br>business all in one place.</p>
+      </div>
+    </div>
+
+    <!-- Right Login Card -->
+    <div class="right-panel">
+      <div class="auth-card">
+        <div class="user-avatar-badge">
+          <i class="fa-regular fa-user"></i>
+        </div>
+
+        <h3>Welcome Back</h3>
+        <p class="card-subtitle">Sign in to your agent account</p>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <div class="input-container">
+              <i class="fa-regular fa-envelope input-icon"></i>
+              <input type="email" id="email" placeholder="Enter your email" required value="rohit.sharma@estatehub.com" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="input-container">
+              <i class="fa-solid fa-lock input-icon"></i>
+              <input type="password" id="password" placeholder="Enter your password" required value="••••••••••••" />
+              <button type="button" class="toggle-password" id="togglePassword">
+                <i class="fa-regular fa-eye" id="eyeIcon"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-options">
+            <label class="remember-me">
+              <input type="checkbox" checked />
+              <span>Remember me</span>
+            </label>
+            <a href="#" class="forgot-link">Forgot Password?</a>
+          </div>
+
+          <button type="submit" class="btn-primary">Sign In</button>
+
+          <div class="divider"><span>OR</span></div>
+
+          <button type="button" class="btn-google" id="googleSignIn">
+            <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google Logo" />
+            <span>Sign in with Google</span>
+          </button>
+
+          <p class="signup-prompt">
+            Don't have an account? <a href="#">Sign up</a>
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

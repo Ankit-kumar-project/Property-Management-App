@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EstateHub - Agent Dashboard</title>
+  <!-- Google Fonts & Font Awesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Chart.js for Property Views Chart -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="document.css" />
+</head>
+<body class="dashboard-body">
+
+  <div class="layout-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="sidebar-brand">
+          <i class="fa-solid fa-house brand-icon"></i>
+          <div>
+            <h1 class="brand-title">Estate<span>Hub</span></h1>
+            <p class="brand-subtitle">Agent Dashboard</p>
+          </div>
+        </div>
+
+        <nav class="sidebar-menu">
+          <a href="#" class="menu-item active">
+            <i class="fa-solid fa-house"></i>
+            <span>Dashboard</span>
+          </a>
+          <a href="#" class="menu-item">
+            <i class="fa-regular fa-building"></i>
+            <span>My Properties</span>
+          </a>
+          <a href="#" class="menu-item">
+            <i class="fa-regular fa-square-plus"></i>
+            <span>Add Property</span>
+          </a>
+          <a href="#" class="menu-item">
+            <i class="fa-regular fa-comment-dots"></i>
+            <span>Inquiries</span>
+          </a>
+          <a href="#" class="menu-item">
+            <i class="fa-regular fa-heart"></i>
+            <span>Favorites</span>
+          </a>
+          <a href="#" class="menu-item">
+            <i class="fa-regular fa-user"></i>
+            <span>Profile</span>
+          </a>
+          <a href="#" class="menu-item">
+            <i class="fa-solid fa-gear"></i>
+            <span>Settings</span>
+          </a>
+          <a href="index.html" class="menu-item">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+            <span>Logout</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- User Profile Widget at Sidebar Bottom -->
+      <div class="sidebar-user-card">
+        <div class="avatar-circle">
+          <i class="fa-regular fa-user"></i>
+        </div>
+        <div class="user-meta">
+          <span class="user-name">Rohit Sharma</span>
+          <span class="user-role">Agent</span>
+        </div>
+        <i class="fa-solid fa-chevron-down user-arrow"></i>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="welcome-text">
+          <h2>Dashboard</h2>
+          <p>Welcome back, Rohit Sharma!</p>
+        </div>
+
+        <div class="topbar-right">
+          <button class="notif-btn">
+            <i class="fa-regular fa-bell"></i>
+            <span class="notif-badge">3</span>
+          </button>
+          <div class="topbar-user">
+            <div class="avatar-circle-sm">
+              <i class="fa-regular fa-user"></i>
+            </div>
+            <span class="topbar-username">Rohit Sharma</span>
+            <i class="fa-solid fa-chevron-down chevron-sm"></i>
+          </div>
+        </div>
+      </header>
+
+      <!-- KPI Stat Cards -->
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon-wrapper bg-blue-light">
+            <i class="fa-solid fa-house"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">Total Properties</span>
+            <span class="stat-value">24</span>
+            <a href="#" class="stat-action">View all properties &rarr;</a>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon-wrapper bg-green-light">
+            <i class="fa-regular fa-eye"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">Total Views</span>
+            <span class="stat-value">1,256</span>
+            <span class="stat-growth color-green">+12% this month</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon-wrapper bg-purple-light">
+            <i class="fa-regular fa-comment-dots"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">Total Inquiries</span>
+            <span class="stat-value">48</span>
+            <span class="stat-growth color-green">+8% this month</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon-wrapper bg-orange-light">
+            <i class="fa-regular fa-heart"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">Total Favorites</span>
+            <span class="stat-value">102</span>
+            <span class="stat-growth color-green">+15% this month</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dashboard Body Grid (Table on Left, Widgets on Right) -->
+      <section class="dashboard-body-grid">
+        <!-- Left: My Properties Table Card -->
+        <div class="card properties-card">
+          <div class="card-header">
+            <h3>My Properties</h3>
+            <a href="#" class="card-action-link">View all</a>
+          </div>
+
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Property</th>
+                  <th>Location</th>
+                  <th>Price</th>
+                  <th>Status</th>
+                  <th class="text-center">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="propertyTableBody">
+                <!-- Populated via document.js -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-footer">
+            <button class="btn-primary-add" id="openAddModal">
+              <i class="fa-solid fa-plus"></i> Add New Property
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Views Chart + Inquiries -->
+        <div class="side-widgets-column">
+          <!-- Property Views Card -->
+          <div class="card views-chart-card">
+            <div class="card-header">
+              <h3>Property Views</h3>
+              <div class="chart-dropdown">
+                <span>This Month</span>
+                <i class="fa-solid fa-chevron-down"></i>
+              </div>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="viewsChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Recent Inquiries Card -->
+          <div class="card inquiries-card">
+            <div class="card-header">
+              <h3>Recent Inquiries</h3>
+              <a href="#" class="card-action-link">View all</a>
+            </div>
+
+            <div class="inquiries-list" id="inquiriesList">
+              <!-- Populated via document.js -->
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="document.js"></script>
+</body>
+</html>
